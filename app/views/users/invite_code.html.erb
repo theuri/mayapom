@@ -1,0 +1,21 @@
+<% content_for(:title, "MayaPom — Enter Code") %>
+
+<main class="auth-page">
+  <div class="auth-card">
+    <h1>Create Account</h1>
+    <p>Enter the invite code to continue:</p>
+
+    <%= form_with url: verify_invite_code_path, method: :post, class: "auth-form" do |f| %>
+      <div class="field">
+        <%= f.text_field :code, placeholder: "Enter code", class: "input", autofocus: true %>
+        <% if flash[:code_error] %>
+          <p class="error-message"><%= flash[:code_error] %></p>
+        <% end %>
+      </div>
+
+      <%= f.submit "Next", class: "btn" %>
+    <% end %>
+
+    <p class="auth-link"><%= link_to "Back to home", root_path %></p>
+  </div>
+</main>

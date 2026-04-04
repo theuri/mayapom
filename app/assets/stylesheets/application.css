@@ -5,6 +5,7 @@
 :root {
   --color-bg: #6a5acd;
   --color-text: #ffffff;
+  --color-dark: #2d2d2d;
 }
 
 *, *::before, *::after {
@@ -20,11 +21,35 @@ body {
   min-height: 100vh;
 }
 
+/* --- Homepage --- */
+
+.home-nav {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem 2rem 0;
+}
+
+.nav-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  text-decoration: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
 .hero {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
+  min-height: calc(100vh - 60px);
   text-align: center;
   padding: 2rem;
 }
@@ -48,4 +73,181 @@ body {
   font-size: clamp(1.1rem, 3vw, 1.6rem);
   font-weight: 400;
   opacity: 0.95;
+}
+
+/* --- Auth pages (sign in, create account, invite code) --- */
+
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.auth-card {
+  background: white;
+  color: var(--color-dark);
+  border-radius: 16px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.auth-card h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.auth-card > p {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #666;
+}
+
+.success-card {
+  text-align: center;
+}
+
+.success-card h1 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+.success-card p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.input {
+  padding: 0.75rem 1rem;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-bg);
+}
+
+.btn {
+  background: var(--color-bg);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-next {
+  margin-top: 0.5rem;
+}
+
+.error-message {
+  color: #d44;
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+}
+
+.error-list {
+  margin-bottom: 0.5rem;
+}
+
+.auth-link {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.auth-link a {
+  color: var(--color-bg);
+}
+
+/* --- Dashboard --- */
+
+.dashboard {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-header {
+  background: var(--color-bg);
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.dashboard-title {
+  font-family: "Pacifico", cursive;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 400;
+  color: white;
+}
+
+.signout-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: none;
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.signout-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.dashboard-apps {
+  flex: 1;
+  background: white;
+  padding: 3rem 2rem;
+  color: var(--color-dark);
+}
+
+.empty-apps {
+  text-align: center;
+  color: #999;
+  font-size: 1.1rem;
+  padding-top: 3rem;
 }

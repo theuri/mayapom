@@ -1,5 +1,10 @@
 <% content_for(:title, "MayaPom — Welcome") %>
 
+<nav class="home-nav">
+  <%= link_to "Create Account", signup_path, class: "nav-btn" %>
+  <%= link_to "Sign In", signin_path, class: "nav-btn" %>
+</nav>
+
 <main class="hero">
   <div class="hero-content">
     <%= image_tag "maya_homepage.png", alt: "MayaPom world map", class: "hero-image" %>

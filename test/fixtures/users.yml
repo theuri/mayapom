@@ -1,0 +1,4 @@
+maya:
+  email: maya@example.com
+  username: maya
+  password_digest: <%= BCrypt::Password.create("testpass") %>

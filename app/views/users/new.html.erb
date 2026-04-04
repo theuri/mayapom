@@ -1,0 +1,43 @@
+<% content_for(:title, "MayaPom — Register") %>
+
+<main class="auth-page">
+  <div class="auth-card">
+    <h1>Set Up Your Account</h1>
+
+    <%= form_with model: @user, url: register_path, method: :post, class: "auth-form" do |f| %>
+      <% if @user.errors.any? %>
+        <div class="error-list">
+          <% @user.errors.full_messages.each do |msg| %>
+            <p class="error-message"><%= msg %></p>
+          <% end %>
+        </div>
+      <% end %>
+
+      <div class="field">
+        <%= f.label :email %>
+        <%= f.email_field :email, placeholder: "Email", class: "input", autofocus: true %>
+      </div>
+
+      <div class="field">
+        <%= f.label :username %>
+        <%= f.text_field :username, placeholder: "Username", class: "input" %>
+      </div>
+
+      <div class="field">
+        <%= f.label :password %>
+        <%= f.password_field :password, placeholder: "Password", class: "input" %>
+      </div>
+
+      <div class="field">
+        <%= f.label :password_confirmation, "Confirm Password" %>
+        <%= f.password_field :password_confirmation, placeholder: "Same password again", class: "input" %>
+      </div>
+
+      <div class="form-actions">
+        <%= f.submit "Next", class: "btn btn-next" %>
+      </div>
+    <% end %>
+
+    <p class="auth-link"><%= link_to "Back to home", root_path %></p>
+  </div>
+</main>

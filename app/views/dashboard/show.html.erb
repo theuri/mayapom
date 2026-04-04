@@ -1,0 +1,12 @@
+<% content_for(:title, "White Lilly App Hub") %>
+
+<div class="dashboard">
+  <header class="dashboard-header">
+    <h1 class="dashboard-title">White Lilly App Hub</h1>
+    <%= button_to "Sign Out", signout_path, method: :delete, class: "signout-btn" %>
+  </header>
+
+  <main class="dashboard-apps">
+    <p class="empty-apps">No apps yet. Check back soon!</p>
+  </main>
+</div>
