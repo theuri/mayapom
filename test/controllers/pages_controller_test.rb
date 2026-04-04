@@ -6,9 +6,9 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  test "homepage contains MayaPom" do
+  test "homepage contains quote" do
     get root_url
-    assert_select "h1", "MayaPom"
+    assert_select ".quote", /unlock your full potential/
   end
 
   test "health check returns success" do
