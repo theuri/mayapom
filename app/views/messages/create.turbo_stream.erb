@@ -1,0 +1,6 @@
+<%= turbo_stream.replace "message-form" do %>
+  <%= form_with model: Message.new, url: chat_room_messages_path(@chat_room), id: "message-form", class: "message-form" do |f| %>
+    <%= f.text_field :content, placeholder: "Type a message...", class: "message-input", autocomplete: "off", autofocus: true %>
+    <%= f.submit "Send", class: "send-btn" %>
+  <% end %>
+<% end %>

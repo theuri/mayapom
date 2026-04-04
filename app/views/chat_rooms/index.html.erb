@@ -1,0 +1,20 @@
+<% content_for(:title, "ChatBat") %>
+
+<div class="chatbat-layout">
+  <header class="chatbat-header">
+    <h1 class="chatbat-title">ChatBat</h1>
+    <div class="chatbat-actions">
+      <%= link_to "Invite Users", new_invite_path, class: "cb-btn" %>
+      <%= link_to "Dashboard", dashboard_path, class: "cb-btn cb-btn-secondary" %>
+    </div>
+  </header>
+
+  <main class="chatbat-rooms">
+    <% @chat_rooms.each do |room| %>
+      <%= link_to chat_room_path(room), class: "room-card" do %>
+        <span class="room-name"><%= room.display_name %></span>
+        <span class="room-members"><%= room.members.count %> members</span>
+      <% end %>
+    <% end %>
+  </main>
+</div>

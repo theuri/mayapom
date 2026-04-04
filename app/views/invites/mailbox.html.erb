@@ -1,0 +1,39 @@
+<% content_for(:title, "Mailbox") %>
+
+<div class="chatbat-layout">
+  <header class="chatbat-header">
+    <h1 class="chatbat-title">Mailbox</h1>
+    <div class="chatbat-actions">
+      <%= link_to "Dashboard", dashboard_path, class: "cb-btn cb-btn-secondary" %>
+    </div>
+  </header>
+
+  <main class="mailbox-page">
+    <% if @items.empty? %>
+      <p class="empty-text">No messages in your mailbox.</p>
+    <% end %>
+
+    <% @items.each do |invite| %>
+      <div class="mailbox-item">
+        <% if invite.status == "pending" && invite.recipient_id == current_user.id %>
+          <p class="invite-text">
+            <strong><%= invite.sender.username %></strong> wants to chat with you!
+          </p>
+          <div class="invite-buttons">
+            <%= button_to "Accept", accept_invite_path(invite), method: :post, class: "btn btn-accept" %>
+            <%= button_to "Decline", decline_invite_path(invite), method: :post, class: "btn btn-decline" %>
+          </div>
+
+        <% elsif invite.status == "declined" && invite.sender_id == current_user.id %>
+          <p class="invite-text">
+            <strong><%= invite.recipient.username %></strong> has declined your invite.
+          </p>
+          <%= button_to "OK", read_invite_path(invite), method: :post, class: "btn btn-small" %>
+
+        <% elsif invite.status == "accepted" %>
+          <p class="invite-text accepted">Invite accepted!</p>
+        <% end %>
+      </div>
+    <% end %>
+  </main>
+</div>

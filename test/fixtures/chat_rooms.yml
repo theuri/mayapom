@@ -1,0 +1,7 @@
+global:
+  name: Global Chat
+  global: true
+
+private_room:
+  name: "Maya & Pom"
+  global: false

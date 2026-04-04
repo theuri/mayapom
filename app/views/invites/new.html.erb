@@ -1,0 +1,33 @@
+<% content_for(:title, "Invite Users — ChatBat") %>
+
+<div class="chatbat-layout">
+  <header class="chatbat-header">
+    <h1 class="chatbat-title">Invite Users to Chat</h1>
+    <div class="chatbat-actions">
+      <%= link_to "Back", chat_rooms_path, class: "cb-btn cb-btn-secondary" %>
+    </div>
+  </header>
+
+  <main class="invite-page">
+    <%= form_with url: invites_path, method: :post, class: "invite-form" do |f| %>
+      <div class="user-list">
+        <% @users.each do |user| %>
+          <label class="user-row">
+            <%= check_box_tag "user_ids[]", user.id, false, class: "user-checkbox" %>
+            <span class="user-label"><%= user.username %></span>
+          </label>
+        <% end %>
+
+        <% if @users.empty? %>
+          <p class="empty-text">No other users yet.</p>
+        <% end %>
+      </div>
+
+      <% if @users.any? %>
+        <div class="invite-actions">
+          <%= f.submit "Send Invites", class: "btn" %>
+        </div>
+      <% end %>
+    <% end %>
+  </main>
+</div>

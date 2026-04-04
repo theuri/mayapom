@@ -1,0 +1,26 @@
+<% content_for(:title, "#{@chat_room.display_name} — ChatBat") %>
+
+<div class="chat-layout">
+  <header class="chat-header">
+    <%= link_to chat_rooms_path, class: "back-link" do %>
+      &larr; Back
+    <% end %>
+    <h2 class="chat-room-name"><%= @chat_room.display_name %></h2>
+  </header>
+
+  <div class="chat-messages" id="chat-messages" data-controller="chat-scroll">
+    <%= turbo_stream_from @chat_room %>
+    <div id="messages">
+      <% @messages.each do |message| %>
+        <%= render "messages/message", message: message %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="chat-input">
+    <%= form_with model: @message, url: chat_room_messages_path(@chat_room), class: "message-form" do |f| %>
+      <%= f.text_field :content, placeholder: "Type a message...", class: "message-input", autocomplete: "off" %>
+      <%= f.submit "Send", class: "send-btn" %>
+    <% end %>
+  </div>
+</div>

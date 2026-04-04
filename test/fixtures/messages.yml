@@ -1,0 +1,9 @@
+hello:
+  user: maya
+  chat_room: global
+  content: "Hello everyone!"
+
+reply:
+  user: pom
+  chat_room: global
+  content: "Hey Maya!"

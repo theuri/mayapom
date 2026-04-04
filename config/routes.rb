@@ -17,4 +17,17 @@ Rails.application.routes.draw do
 
   # Dashboard (after sign in)
   get "dashboard", to: "dashboard#show", as: :dashboard
+
+  # Invites (must come before chat_rooms so /chatbat/invite doesn't match :id)
+  get  "chatbat/invite",       to: "invites#new",       as: :new_invite
+  post "chatbat/invite",       to: "invites#create",    as: :invites
+  get  "mailbox",              to: "invites#mailbox",    as: :mailbox
+  post "invites/:id/accept",   to: "invites#accept",    as: :accept_invite
+  post "invites/:id/decline",  to: "invites#decline",   as: :decline_invite
+  post "invites/:id/read",     to: "invites#mark_read", as: :read_invite
+
+  # ChatBat
+  resources :chat_rooms, path: "chatbat", only: [ :index, :show ] do
+    resources :messages, only: :create
+  end
 end

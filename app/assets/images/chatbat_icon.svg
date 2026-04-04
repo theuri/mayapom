@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="20" fill="#6a5acd"/>
+  <!-- Bat body -->
+  <ellipse cx="60" cy="58" rx="12" ry="14" fill="#2d2d2d"/>
+  <!-- Left wing -->
+  <path d="M48 52 C30 35, 15 40, 10 50 C15 48, 22 46, 30 50 C25 48, 18 52, 15 58 C22 54, 30 52, 38 55 C35 54, 30 56, 28 60 C35 56, 42 55, 48 58Z" fill="#2d2d2d"/>
+  <!-- Right wing -->
+  <path d="M72 52 C90 35, 105 40, 110 50 C105 48, 98 46, 90 50 C95 48, 102 52, 105 58 C98 54, 90 52, 82 55 C85 54, 90 56, 92 60 C85 56, 78 55, 72 58Z" fill="#2d2d2d"/>
+  <!-- Eyes -->
+  <circle cx="54" cy="54" r="3.5" fill="#ffd700"/>
+  <circle cx="66" cy="54" r="3.5" fill="#ffd700"/>
+  <circle cx="54" cy="54" r="1.5" fill="#2d2d2d"/>
+  <circle cx="66" cy="54" r="1.5" fill="#2d2d2d"/>
+  <!-- Ears -->
+  <path d="M50 45 L46 32 L54 43Z" fill="#2d2d2d"/>
+  <path d="M70 45 L74 32 L66 43Z" fill="#2d2d2d"/>
+  <!-- Smile -->
+  <path d="M55 62 Q60 67 65 62" stroke="#ffd700" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <!-- Little fangs -->
+  <line x1="57" y1="62" x2="57" y2="65" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="63" y1="62" x2="63" y2="65" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

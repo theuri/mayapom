@@ -2,3 +2,10 @@ maya:
   email: maya@example.com
   username: maya
   password_digest: <%= BCrypt::Password.create("testpass") %>
+  chat_color: "#e74c3c"
+
+pom:
+  email: pom@example.com
+  username: pom
+  password_digest: <%= BCrypt::Password.create("testpass") %>
+  chat_color: "#3498db"

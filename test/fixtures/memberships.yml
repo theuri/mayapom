@@ -1,0 +1,15 @@
+maya_global:
+  user: maya
+  chat_room: global
+
+pom_global:
+  user: pom
+  chat_room: global
+
+maya_private:
+  user: maya
+  chat_room: private_room
+
+pom_private:
+  user: pom
+  chat_room: private_room

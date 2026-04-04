@@ -1,0 +1,5 @@
+pending_invite:
+  sender: pom
+  recipient: maya
+  status: pending
+  decline_read: false

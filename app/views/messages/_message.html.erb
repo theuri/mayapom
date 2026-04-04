@@ -1,0 +1,7 @@
+<div class="message" id="<%= dom_id(message) %>">
+  <span class="message-username" style="color: <%= message.user.chat_color %>;">
+    <%= message.user.username %>
+  </span>
+  <span class="message-content"><%= message.content %></span>
+  <span class="message-time"><%= message.created_at.strftime("%-I:%M %p") %></span>
+</div>
